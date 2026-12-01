@@ -31,6 +31,7 @@ Cada actividad contiene los ejercicios resueltos en Python y un informe en LaTeX
 | [Actividad 3](actividad-03/) | Herencia, separación entre lógica y vista, interfaces gráficas con Tkinter |
 | [Actividad 4](actividad-04/) | Gestión de excepciones, validación de datos, métodos estáticos, lectura de archivos |
 | [Actividad 5](actividad-05/) | Barras de menús, ventanas secundarias, tablas y composición de objetos |
+| [Actividad 6](actividad-06/) | Persistencia en archivos de texto y operaciones CRUD desde un formulario |
 
 ## Actividad 1 · Clases y métodos
 
@@ -86,6 +87,14 @@ Cada actividad contiene los ejercicios resueltos en Python y un informe en LaTeX
 
 📄 Informe: [`actividad-05/informe.tex`](actividad-05/informe.tex)
 
+## Actividad 6 · Interfaz gráfica y archivos de texto
+
+| Ejercicio | Archivo | Clases | Descripción |
+|---|---|---|---|
+| 6.1 | [`ejercicio1.py`](actividad-06/ejercicio1.py) | `Contacto`, `AgendaContactos`, `VentanaAgenda` | Agenda de contactos con las cuatro operaciones CRUD sobre el archivo de texto [`contactos.txt`](actividad-06/contactos.txt): crear, consultar, actualizar y eliminar. |
+
+📄 Informe: [`actividad-06/informe.tex`](actividad-06/informe.tex)
+
 ## Estructura
 
 ```text
@@ -94,7 +103,8 @@ Cada actividad contiene los ejercicios resueltos en Python y un informe en LaTeX
 ├── actividad-02/   Ejercicios 2.1 a 2.5 + informe.tex
 ├── actividad-03/   Ejercicios 3.1 y 3.2 (Tkinter) + informe.tex
 ├── actividad-04/   Ejercicios 4.1 a 4.5 (Tkinter) + informe.tex
-└── actividad-05/   Ejercicios 5.1 y 5.2 (Tkinter) + informe.tex
+├── actividad-05/   Ejercicios 5.1 y 5.2 (Tkinter) + informe.tex
+└── actividad-06/   Agenda de contactos CRUD (Tkinter) + informe.tex
 ```
 
 ## Cómo ejecutar
@@ -107,7 +117,7 @@ cd UNAL-Programacion-Orientada-a-Objetos
 python3 actividad-01/ejercicio4.py
 ```
 
-Los ejercicios de las actividades 3, 4 y 5 abren una ventana, así que necesitan un entorno gráfico.
+Los ejercicios de las actividades 3 a la 6 abren una ventana, así que necesitan un entorno gráfico.
 
 Para compilar un informe (requiere una distribución de LaTeX):
 

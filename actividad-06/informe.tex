@@ -1,0 +1,624 @@
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla, es-nodecimaldot]{babel}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+
+\usepackage{graphicx}
+% Busca las imagenes en la carpeta img/ o junto al .tex
+\graphicspath{{img/}{./}}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{xltabular}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{caption}
+\usepackage{amssymb}
+
+\setlist[itemize]{label=-}
+\setcounter{secnumdepth}{0}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.96}
+
+\lstdefinestyle{pythonstyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\small,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    language=Python,
+    extendedchars=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {π}{{$\pi$}}1 {²}{{$^2$}}1 {³}{{$^3$}}1 {¿}{{?`}}1
+}
+\lstset{style=pythonstyle}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=magenta,
+    urlcolor=blue,
+    pdftitle={Actividad 6 - POO},
+}
+
+% Comando auxiliar para dibujar un cuadro de clase estilo UML
+\newcommand{\clasebox}[3]{%
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+\textbf{#1} \\
+\hline
+#2
+\hline
+#3
+\hline
+\end{tabular}
+\end{center}
+}
+
+% Comando auxiliar para dibujar un objeto estilo UML (nombre subrayado)
+\newcommand{\objetobox}[2]{%
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+\underline{\textbf{#1}} \\
+\hline
+#2
+\hline
+\end{tabular}
+\end{center}
+}
+
+\begin{document}
+
+% ---------------------------------------------------------
+% PORTADA
+% ---------------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+
+    {\huge \textbf{Universidad Nacional de Colombia}\par}
+    \vspace{0.5cm}
+    {\Large Facultad de Minas\par}
+    \vspace{1.5cm}
+
+    {\Large \textbf{Programación Orientada a Objetos 2026-2}\par}
+    \vspace{2cm}
+
+    {\huge \textbf{Actividad 6}\par}
+    \vspace{0.5cm}
+    {\large Interfaz gráfica y archivos de texto: agenda de contactos con operaciones CRUD\par}
+
+    \vspace{3cm}
+
+    \textbf{Presentado por:}\par
+    \vspace{0.5cm}
+    {\Large \textbf{Natalia Patricia Remolina Rodríguez}\par}
+
+    \vspace{2cm}
+
+    \textbf{Docente:}\par
+    Walter Hugo Arboleda Mazo\par
+
+    \vspace{2cm}
+
+    Medellín, Colombia\par
+    30 de noviembre de 2026
+\end{titlepage}
+
+% ---------------------------------------------------------
+% ACTIVIDAD 6
+% ---------------------------------------------------------
+\section{Agenda de contactos: operaciones CRUD sobre un archivo de texto}
+
+\subsection{Enunciado}
+Se requiere desarrollar una aplicación con interfaz gráfica de usuario que gestione información
+almacenada en un archivo de texto. La aplicación consiste en un formulario con cuatro botones,
+uno por cada operación básica sobre los datos:
+
+\begin{itemize}
+    \item \textbf{Create:} crear un registro nuevo y guardarlo en el archivo.
+    \item \textbf{Read:} leer el archivo y mostrar los registros almacenados.
+    \item \textbf{Update:} modificar los datos de un registro existente.
+    \item \textbf{Delete:} eliminar un registro del archivo.
+\end{itemize}
+
+\noindent Siguiendo el material guía de la actividad, que trabaja sobre una agenda de contactos
+guardada en un archivo de texto, la aplicación administra contactos con nombre y número
+telefónico. Cada contacto ocupa una línea del archivo \texttt{contactos.txt}, con sus dos datos
+separados por una coma:
+
+\begin{lstlisting}[numbers=none, language=]
+Natalia Remolina,3004567890
+Carlos Pérez,3115550000
+Ana María López,3012223344
+\end{lstlisting}
+
+\noindent El archivo es la única fuente de datos: cada operación lo lee o lo reescribe, de modo
+que la información se conserva entre una ejecución y otra.
+
+\subsection{Enlaces al repositorio en GitHub}
+\noindent \textbf{Repositorio del código fuente:} \\
+\url{https://github.com/NatoRemolina/UNAL-Programacion-Orientada-a-Objetos}
+
+\noindent \textbf{Programa de la actividad:} \\
+\url{https://github.com/NatoRemolina/UNAL-Programacion-Orientada-a-Objetos/blob/main/actividad-06/ejercicio1.py}
+
+\noindent \textbf{Archivo de texto con los datos:} \\
+\url{https://github.com/NatoRemolina/UNAL-Programacion-Orientada-a-Objetos/blob/main/actividad-06/contactos.txt}
+
+\subsection{Diagrama de clases}
+\clasebox{Contacto}
+{%
+- nombre \\
+- telefono \\
+}
+{%
++ a\_linea() \\
++ desde\_linea() \\
+}
+
+\clasebox{AgendaContactos}
+{%
+- ruta \\
+}
+{%
++ crear() \\
++ leer\_todos() \\
++ buscar() \\
++ actualizar() \\
++ eliminar() \\
++ \_guardar\_todos() \\
+}
+
+\clasebox{VentanaAgenda}
+{%
+- agenda \\
+- txt\_nombre \\
+- txt\_telefono \\
+- tabla \\
+- lbl\_estado \\
+- nombre\_seleccionado \\
+}
+{%
++ action\_create() \\
++ action\_read() \\
++ action\_update() \\
++ action\_delete() \\
++ al\_seleccionar() \\
++ leer\_formulario() \\
++ limpiar\_formulario() \\
+}
+
+\noindent \textbf{Relaciones:}
+\begin{itemize}
+    \item \texttt{AgendaContactos} maneja objetos \texttt{Contacto}: los construye al leer el
+          archivo y los convierte de nuevo en líneas de texto al guardarlos.
+    \item \texttt{Contacto} sabe representarse como una línea del archivo (\texttt{a\_linea})
+          y sabe construirse a partir de una (\texttt{desde\_linea}, un método estático). Así,
+          el formato del archivo está definido en una sola clase.
+    \item \texttt{VentanaAgenda} hereda de \texttt{tk.Tk} y usa a \texttt{AgendaContactos}
+          (dependencia): le pide las cuatro operaciones y muestra sus resultados. La ventana no
+          lee ni escribe el archivo directamente.
+\end{itemize}
+
+\newpage
+\subsection{Diagrama de casos de uso}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Caso de uso} & CU-01: Create · Crear un contacto \\
+\midrule
+\textbf{Actor} & Usuario \\
+\textbf{Precondición} & La aplicación está abierta. \\
+\textbf{Flujo principal} & 1. El usuario escribe el nombre y el teléfono en el formulario. \newline 2. El usuario presiona el botón \textit{Create}. \newline 3. El sistema valida que ambos campos estén diligenciados. \newline 4. El sistema valida que el teléfono solo tenga dígitos. \newline 5. El sistema verifica que el nombre no exista ya en la agenda. \newline 6. El sistema agrega el contacto al final del archivo y recarga la tabla. \\
+\textbf{Flujo alterno A} & En el paso 3 o 4, si falta un campo o el teléfono no es numérico, el sistema muestra la alerta correspondiente y no crea el contacto. \\
+\textbf{Flujo alterno B} & En el paso 5, si el nombre ya existe, el sistema muestra el error \textit{``El contacto ya existe en la agenda''}. \\
+\textbf{Postcondición} & El contacto queda guardado en el archivo y visible en la tabla. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Caso de uso} & CU-02: Read · Consultar los contactos \\
+\midrule
+\textbf{Actor} & Usuario \\
+\textbf{Precondición} & La aplicación está abierta. \\
+\textbf{Flujo principal} & 1. El usuario presiona el botón \textit{Read}. \newline 2. El sistema abre el archivo de texto. \newline 3. El sistema construye un contacto por cada línea. \newline 4. El sistema muestra los contactos en la tabla e informa cuántos hay. \\
+\textbf{Flujo alterno A} & En el paso 2, si el archivo todavía no existe, el sistema muestra la tabla vacía sin generar ningún error. \\
+\textbf{Flujo alterno B} & En el paso 3, si alguna línea tiene un formato incorrecto, el sistema muestra el error indicando cuál es. \\
+\textbf{Postcondición} & La tabla refleja el contenido actual del archivo. \\
+\textbf{Nota} & Esta operación se ejecuta también al abrir la aplicación, de modo que la tabla aparece cargada desde el inicio. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Caso de uso} & CU-03: Update · Actualizar un contacto \\
+\midrule
+\textbf{Actor} & Usuario \\
+\textbf{Precondición} & Existe al menos un contacto en la agenda. \\
+\textbf{Flujo principal} & 1. El usuario selecciona un contacto en la tabla. \newline 2. El sistema lleva sus datos al formulario. \newline 3. El usuario modifica el nombre, el teléfono o ambos. \newline 4. El usuario presiona el botón \textit{Update}. \newline 5. El sistema valida los datos del formulario. \newline 6. El sistema reescribe el archivo con el contacto modificado y recarga la tabla. \\
+\textbf{Flujo alterno A} & En el paso 4, si no hay ningún contacto seleccionado, el sistema lo advierte y no modifica nada. \\
+\textbf{Flujo alterno B} & En el paso 6, si el nombre nuevo ya pertenece a otro contacto, el sistema muestra el error y conserva los datos anteriores. \\
+\textbf{Postcondición} & El archivo queda con los datos actualizados. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Caso de uso} & CU-04: Delete · Eliminar un contacto \\
+\midrule
+\textbf{Actor} & Usuario \\
+\textbf{Precondición} & Existe al menos un contacto en la agenda. \\
+\textbf{Flujo principal} & 1. El usuario selecciona un contacto en la tabla. \newline 2. El usuario presiona el botón \textit{Delete}. \newline 3. El sistema pide confirmación indicando a quién se va a eliminar. \newline 4. El usuario confirma. \newline 5. El sistema reescribe el archivo sin ese contacto y recarga la tabla. \\
+\textbf{Flujo alterno A} & En el paso 2, si no hay ningún contacto seleccionado, el sistema lo advierte y no elimina nada. \\
+\textbf{Flujo alterno B} & En el paso 4, si el usuario cancela, el contacto se conserva. \\
+\textbf{Postcondición} & El contacto desaparece del archivo y de la tabla. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Interfaz de usuario}
+\noindent Cada botón lleva el color de su operación: verde para crear, azul para consultar, naranja para actualizar y rojo para eliminar. La tabla inferior muestra en todo momento el contenido del archivo de texto, y la línea de estado informa el resultado de la última operación.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{agenda_lista.png}
+    \caption{Aplicación al abrirse: lee el archivo y muestra los contactos guardados.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{agenda_create.png}
+    \caption{Formulario diligenciado con un contacto nuevo, antes de presionar Create.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{agenda_update.png}
+    \caption{Resultado después de crear un contacto y de actualizar el teléfono de otro.}
+\end{figure}
+
+\subsection{Código fuente}
+\begin{lstlisting}
+import tkinter as tk
+from tkinter import messagebox, ttk
+import os
+
+# ==========================================
+# CLASES LÓGICAS (Modelo)
+# ==========================================
+class Contacto:
+    """Contacto de la agenda: un nombre y un número telefónico."""
+
+    def __init__(self, nombre, telefono):
+        self.nombre = nombre
+        self.telefono = telefono
+
+    def a_linea(self):
+        """Representa el contacto como una línea del archivo de texto."""
+        return f"{self.nombre},{self.telefono}"
+
+    @staticmethod
+    def desde_linea(linea):
+        """Construye un contacto a partir de una línea del archivo."""
+        partes = linea.strip().split(",")
+        if len(partes) != 2:
+            raise ValueError(f"Línea con formato incorrecto: {linea.strip()}")
+        return Contacto(partes[0].strip(), partes[1].strip())
+
+class AgendaContactos:
+    """Agenda guardada en un archivo de texto.
+    Implementa las cuatro operaciones: crear, leer, actualizar y eliminar."""
+
+    def __init__(self, ruta):
+        self.ruta = ruta
+
+    # ---------- READ ----------
+    def leer_todos(self):
+        """Retorna la lista de contactos guardados en el archivo."""
+        if not os.path.exists(self.ruta):
+            return []
+
+        contactos = []
+        with open(self.ruta, "r", encoding="utf-8") as archivo:
+            for linea in archivo:
+                if linea.strip():
+                    contactos.append(Contacto.desde_linea(linea))
+        return contactos
+
+    def buscar(self, nombre):
+        """Retorna el contacto con ese nombre, o None si no existe."""
+        for contacto in self.leer_todos():
+            if contacto.nombre.lower() == nombre.lower():
+                return contacto
+        return None
+
+    # ---------- CREATE ----------
+    def crear(self, contacto):
+        """Agrega un contacto nuevo al final del archivo."""
+        if self.buscar(contacto.nombre) is not None:
+            raise ValueError(f"El contacto {contacto.nombre} ya existe en la agenda")
+
+        with open(self.ruta, "a", encoding="utf-8") as archivo:
+            archivo.write(contacto.a_linea() + "\n")
+
+    # ---------- UPDATE ----------
+    def actualizar(self, nombre_original, contacto_nuevo):
+        """Reemplaza los datos del contacto indicado."""
+        contactos = self.leer_todos()
+        posicion = None
+
+        for i, contacto in enumerate(contactos):
+            if contacto.nombre.lower() == nombre_original.lower():
+                posicion = i
+                break
+
+        if posicion is None:
+            raise ValueError(f"No existe el contacto {nombre_original}")
+
+        # Si cambia el nombre, el nuevo no puede estar ya en uso
+        if contacto_nuevo.nombre.lower() != nombre_original.lower():
+            if self.buscar(contacto_nuevo.nombre) is not None:
+                raise ValueError(f"Ya existe un contacto llamado {contacto_nuevo.nombre}")
+
+        contactos[posicion] = contacto_nuevo
+        self._guardar_todos(contactos)
+
+    # ---------- DELETE ----------
+    def eliminar(self, nombre):
+        """Borra del archivo el contacto indicado."""
+        contactos = self.leer_todos()
+        restantes = [c for c in contactos if c.nombre.lower() != nombre.lower()]
+
+        if len(restantes) == len(contactos):
+            raise ValueError(f"No existe el contacto {nombre}")
+
+        self._guardar_todos(restantes)
+
+    def _guardar_todos(self, contactos):
+        """Reescribe el archivo completo con la lista de contactos recibida."""
+        with open(self.ruta, "w", encoding="utf-8") as archivo:
+            for contacto in contactos:
+                archivo.write(contacto.a_linea() + "\n")
+
+# ==========================================
+# INTERFAZ GRÁFICA (Tkinter)
+# ==========================================
+COLOR_FONDO = "#e3f2fd"
+COLOR_TEXTO = "#0d47a1"
+
+class VentanaAgenda(tk.Tk):
+    """Formulario con los cuatro botones de la aplicación."""
+
+    ARCHIVO = "contactos.txt"
+
+    def __init__(self):
+        super().__init__()
+        self.title("Agenda de Contactos")
+        self.geometry("560x480")
+        self.resizable(False, False)
+        self.configure(bg=COLOR_FONDO)
+
+        carpeta = os.path.dirname(os.path.abspath(__file__))
+        self.agenda = AgendaContactos(os.path.join(carpeta, self.ARCHIVO))
+
+        self._crear_estilos()
+        self._crear_componentes()
+        self.action_read()
+        self.eval('tk::PlaceWindow . center')
+
+    def _crear_estilos(self):
+        # Se usa ttk con el tema "clam" porque los botones tk no admiten
+        # colores de fondo en macOS y el texto blanco quedaría ilegible.
+        estilo = ttk.Style(self)
+        estilo.theme_use("clam")
+        colores = {"Create": "#2e7d32", "Read": "#1976d2",
+                   "Update": "#ef6c00", "Delete": "#c62828"}
+        for nombre, color in colores.items():
+            estilo.configure(f"{nombre}.TButton", background=color, foreground="white",
+                             font=("Arial", 10, "bold"), borderwidth=0, focuscolor=color)
+            estilo.map(f"{nombre}.TButton", background=[("active", color)])
+
+    def _crear_componentes(self):
+        campo_style = {"bg": COLOR_FONDO, "fg": COLOR_TEXTO, "anchor": "w",
+                       "font": ("Arial", 10, "bold")}
+
+        tk.Label(self, text="Agenda de Contactos", bg=COLOR_FONDO, fg=COLOR_TEXTO,
+                 font=("Arial", 15, "bold")).place(x=20, y=15, width=520, height=30)
+
+        # --- Formulario ---
+        tk.Label(self, text="Nombre:", **campo_style).place(x=20, y=65, width=90, height=25)
+        self.txt_nombre = tk.Entry(self, bd=1, relief="solid")
+        self.txt_nombre.place(x=115, y=65, width=425, height=25)
+
+        tk.Label(self, text="Teléfono:", **campo_style).place(x=20, y=100, width=90, height=25)
+        self.txt_telefono = tk.Entry(self, bd=1, relief="solid")
+        self.txt_telefono.place(x=115, y=100, width=425, height=25)
+
+        # --- Botones del CRUD ---
+        ttk.Button(self, text="Create", command=self.action_create,
+                   style="Create.TButton").place(x=20, y=145, width=125, height=35)
+        ttk.Button(self, text="Read", command=self.action_read,
+                   style="Read.TButton").place(x=155, y=145, width=125, height=35)
+        ttk.Button(self, text="Update", command=self.action_update,
+                   style="Update.TButton").place(x=290, y=145, width=125, height=35)
+        ttk.Button(self, text="Delete", command=self.action_delete,
+                   style="Delete.TButton").place(x=425, y=145, width=115, height=35)
+
+        # --- Tabla de contactos ---
+        self.tabla = ttk.Treeview(self, columns=("nombre", "telefono"),
+                                  show="headings", height=11)
+        self.tabla.heading("nombre", text="Nombre")
+        self.tabla.heading("telefono", text="Teléfono")
+        self.tabla.column("nombre", width=320)
+        self.tabla.column("telefono", width=200, anchor="center")
+        self.tabla.place(x=20, y=200, width=520, height=230)
+        self.tabla.bind("<<TreeviewSelect>>", self.al_seleccionar)
+
+        self.lbl_estado = tk.Label(self, text="", bg=COLOR_FONDO, fg=COLOR_TEXTO, anchor="w")
+        self.lbl_estado.place(x=20, y=440, width=520, height=25)
+
+        # El nombre seleccionado en la tabla, necesario para actualizar o borrar
+        self.nombre_seleccionado = None
+
+    # ---------- Operaciones ----------
+    def action_create(self):
+        """Crea un contacto nuevo con los datos del formulario."""
+        datos = self.leer_formulario()
+        if datos is None:
+            return
+
+        try:
+            self.agenda.crear(Contacto(*datos))
+        except (ValueError, OSError) as excepcion:
+            messagebox.showerror("No se pudo crear", str(excepcion))
+            return
+
+        self.action_read()
+        self.limpiar_formulario()
+        self.lbl_estado.config(text=f"Contacto {datos[0]} creado.")
+
+    def action_read(self):
+        """Lee el archivo y muestra todos los contactos en la tabla."""
+        try:
+            contactos = self.agenda.leer_todos()
+        except (ValueError, OSError) as excepcion:
+            messagebox.showerror("No se pudo leer", str(excepcion))
+            return
+
+        for fila in self.tabla.get_children():
+            self.tabla.delete(fila)
+        for contacto in contactos:
+            self.tabla.insert("", tk.END, values=(contacto.nombre, contacto.telefono))
+
+        self.nombre_seleccionado = None
+        self.lbl_estado.config(text=f"Contactos en la agenda: {len(contactos)}")
+
+    def action_update(self):
+        """Actualiza el contacto seleccionado con los datos del formulario."""
+        if self.nombre_seleccionado is None:
+            messagebox.showwarning("Sin selección",
+                                   "Seleccione en la tabla el contacto que desea actualizar.")
+            return
+
+        datos = self.leer_formulario()
+        if datos is None:
+            return
+
+        try:
+            self.agenda.actualizar(self.nombre_seleccionado, Contacto(*datos))
+        except (ValueError, OSError) as excepcion:
+            messagebox.showerror("No se pudo actualizar", str(excepcion))
+            return
+
+        nombre_anterior = self.nombre_seleccionado
+        self.action_read()
+        self.limpiar_formulario()
+        self.lbl_estado.config(text=f"Contacto {nombre_anterior} actualizado.")
+
+    def action_delete(self):
+        """Elimina de la agenda el contacto seleccionado."""
+        if self.nombre_seleccionado is None:
+            messagebox.showwarning("Sin selección",
+                                   "Seleccione en la tabla el contacto que desea eliminar.")
+            return
+
+        if not messagebox.askyesno("Confirmar",
+                                   f"¿Desea eliminar a {self.nombre_seleccionado} de la agenda?"):
+            return
+
+        try:
+            self.agenda.eliminar(self.nombre_seleccionado)
+        except (ValueError, OSError) as excepcion:
+            messagebox.showerror("No se pudo eliminar", str(excepcion))
+            return
+
+        nombre_borrado = self.nombre_seleccionado
+        self.action_read()
+        self.limpiar_formulario()
+        self.lbl_estado.config(text=f"Contacto {nombre_borrado} eliminado.")
+
+    # ---------- Apoyo ----------
+    def al_seleccionar(self, evento):
+        """Lleva al formulario los datos de la fila seleccionada."""
+        seleccion = self.tabla.selection()
+        if not seleccion:
+            return
+
+        nombre, telefono = self.tabla.item(seleccion[0])["values"]
+        self.nombre_seleccionado = str(nombre)
+
+        self.txt_nombre.delete(0, tk.END)
+        self.txt_nombre.insert(0, nombre)
+        self.txt_telefono.delete(0, tk.END)
+        self.txt_telefono.insert(0, telefono)
+
+    def leer_formulario(self):
+        """Valida el formulario y retorna el nombre y el teléfono."""
+        nombre = self.txt_nombre.get().strip()
+        telefono = self.txt_telefono.get().strip()
+
+        if not nombre or not telefono:
+            messagebox.showwarning("Datos incompletos",
+                                   "El nombre y el teléfono son obligatorios.")
+            return None
+
+        if "," in nombre or "," in telefono:
+            messagebox.showwarning("Dato no válido",
+                                   "Los datos no pueden contener comas.")
+            return None
+
+        if not telefono.isdigit():
+            messagebox.showwarning("Teléfono no válido",
+                                   "El teléfono solo admite dígitos.")
+            return None
+
+        return nombre, telefono
+
+    def limpiar_formulario(self):
+        self.txt_nombre.delete(0, tk.END)
+        self.txt_telefono.delete(0, tk.END)
+
+# ==========================================
+# BLOQUE PRINCIPAL
+# ==========================================
+if __name__ == "__main__":
+    app = VentanaAgenda()
+    app.mainloop()
+\end{lstlisting}
+
+\end{document}
