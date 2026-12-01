@@ -30,6 +30,7 @@ Cada actividad contiene los ejercicios resueltos en Python y un informe en LaTeX
 | [Actividad 2](actividad-02/) | Constructores con parámetros, enumeraciones (`Enum`), encapsulamiento con `@property`, varias clases en un mismo módulo |
 | [Actividad 3](actividad-03/) | Herencia, separación entre lógica y vista, interfaces gráficas con Tkinter |
 | [Actividad 4](actividad-04/) | Gestión de excepciones, validación de datos, métodos estáticos, lectura de archivos |
+| [Actividad 5](actividad-05/) | Barras de menús, ventanas secundarias, tablas y composición de objetos |
 
 ## Actividad 1 · Clases y métodos
 
@@ -76,6 +77,15 @@ Cada actividad contiene los ejercicios resueltos en Python y un informe en LaTeX
 
 📄 Informe: [`actividad-04/informe.tex`](actividad-04/informe.tex)
 
+## Actividad 5 · Cuadros de diálogo y gestión de contenidos
+
+| Ejercicio | Archivo | Clases | Descripción |
+|---|---|---|---|
+| 5.1 | [`ejercicio1.py`](actividad-05/ejercicio1.py) | `Empleado`, `Nomina`, `VentanaPrincipal`, `VentanaAgregarEmpleado`, `VentanaCalcularNomina` | Calcula la nómina de una empresa desde una barra de menús: agrega empleados, muestra la tabla con el total y genera el archivo `Nómina.txt`. |
+| 5.2 | [`ejercicio2.py`](actividad-05/ejercicio2.py) | `Huesped`, `Habitacion`, `Hotel` y sus cinco ventanas | Gestiona el ingreso y la salida de huéspedes de un hotel de diez habitaciones, calculando días de alojamiento y total a pagar. |
+
+📄 Informe: [`actividad-05/informe.tex`](actividad-05/informe.tex)
+
 ## Estructura
 
 ```text
@@ -83,7 +93,8 @@ Cada actividad contiene los ejercicios resueltos en Python y un informe en LaTeX
 ├── actividad-01/   Ejercicios 1.4 a 1.17 + informe.tex
 ├── actividad-02/   Ejercicios 2.1 a 2.5 + informe.tex
 ├── actividad-03/   Ejercicios 3.1 y 3.2 (Tkinter) + informe.tex
-└── actividad-04/   Ejercicios 4.1 a 4.5 (Tkinter) + informe.tex
+├── actividad-04/   Ejercicios 4.1 a 4.5 (Tkinter) + informe.tex
+└── actividad-05/   Ejercicios 5.1 y 5.2 (Tkinter) + informe.tex
 ```
 
 ## Cómo ejecutar
@@ -96,7 +107,7 @@ cd UNAL-Programacion-Orientada-a-Objetos
 python3 actividad-01/ejercicio4.py
 ```
 
-Los ejercicios de las actividades 3 y 4 abren una ventana, así que necesitan un entorno gráfico.
+Los ejercicios de las actividades 3, 4 y 5 abren una ventana, así que necesitan un entorno gráfico.
 
 Para compilar un informe (requiere una distribución de LaTeX):
 

@@ -1,0 +1,1203 @@
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla, es-nodecimaldot]{babel}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+
+\usepackage{graphicx}
+% Busca las imagenes en la carpeta img/ o junto al .tex
+\graphicspath{{img/}{./}}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{xltabular}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{caption}
+\usepackage{amssymb}
+
+\setlist[itemize]{label=-}
+\setcounter{secnumdepth}{0}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.96}
+
+\lstdefinestyle{pythonstyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\small,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    language=Python,
+    extendedchars=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {π}{{$\pi$}}1 {²}{{$^2$}}1 {³}{{$^3$}}1 {¿}{{?`}}1
+}
+\lstset{style=pythonstyle}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=magenta,
+    urlcolor=blue,
+    pdftitle={Actividad 5 - POO},
+}
+
+% Comando auxiliar para dibujar un cuadro de clase estilo UML
+\newcommand{\clasebox}[3]{%
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+\textbf{#1} \\
+\hline
+#2
+\hline
+#3
+\hline
+\end{tabular}
+\end{center}
+}
+
+% Comando auxiliar para dibujar un objeto estilo UML (nombre subrayado)
+\newcommand{\objetobox}[2]{%
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+\underline{\textbf{#1}} \\
+\hline
+#2
+\hline
+\end{tabular}
+\end{center}
+}
+
+\begin{document}
+
+% ---------------------------------------------------------
+% PORTADA
+% ---------------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+
+    {\huge \textbf{Universidad Nacional de Colombia}\par}
+    \vspace{0.5cm}
+    {\Large Facultad de Minas\par}
+    \vspace{1.5cm}
+
+    {\Large \textbf{Programación Orientada a Objetos 2026-2}\par}
+    \vspace{2cm}
+
+    {\huge \textbf{Actividad 5}\par}
+    \vspace{0.5cm}
+    {\large Cuadros de diálogo y gestión de contenidos: ejercicios 8.4 y 8.5\par}
+
+    \vspace{3cm}
+
+    \textbf{Presentado por:}\par
+    \vspace{0.5cm}
+    {\Large \textbf{Natalia Patricia Remolina Rodríguez}\par}
+
+    \vspace{2cm}
+
+    \textbf{Docente:}\par
+    Walter Hugo Arboleda Mazo\par
+
+    \vspace{2cm}
+
+    Medellín, Colombia\par
+    30 de noviembre de 2026
+\end{titlepage}
+
+% ---------------------------------------------------------
+% EJERCICIO 5.1
+% ---------------------------------------------------------
+\section{Ejercicio 8.4. Cuadros de diálogo: Nómina}
+
+\subsection{Enunciado}
+Se desea desarrollar un programa con interfaz gráfica de usuario que calcule la nómina de
+empleados de una empresa. El programa debe contar con una barra de menús con los siguientes
+ítems:
+
+\begin{itemize}
+    \item \textbf{Agregar empleado:} genera una ventana donde se ingresan el nombre, los
+          apellidos, el cargo (directivo, estratégico u operativo, mediante una lista), el género
+          (masculino o femenino), el salario por día, los días trabajados al mes de 1 a 31
+          (mediante un selector numérico), otros ingresos, los pagos por salud y el aporte a
+          pensiones.
+    \item \textbf{Calcular nómina:} genera una ventana que muestra en formato de tabla los datos
+          de los empleados ingresados. Cada fila corresponde a un empleado y las columnas muestran
+          sus nombres, apellidos y sueldo. El salario mensual se calcula como:
+
+          \medskip
+          \noindent \texttt{Salario mensual = (días trabajados $\times$ salario por día) + otros
+          ingresos $-$ pagos por salud $-$ aporte a pensiones}
+          \medskip
+
+          En la parte inferior se muestra el total de la nómina de la empresa, que es la suma de
+          los salarios mensuales de todos los empleados.
+    \item \textbf{Guardar archivo:} solicita una carpeta donde se genera un archivo de texto
+          llamado \texttt{Nómina.txt} con los datos de cada empleado, su sueldo mensual y el
+          total de la nómina.
+\end{itemize}
+
+\noindent \textbf{Enlace al repositorio en GitHub:} \\
+\url{https://github.com/NatoRemolina/UNAL-Programacion-Orientada-a-Objetos/blob/main/actividad-05/ejercicio1.py}
+
+\subsection{Diagrama de clases}
+\clasebox{Empleado}
+{%
+- nombre \\
+- apellidos \\
+- cargo \\
+- genero \\
+- salario\_dia \\
+- dias\_trabajados \\
+- otros\_ingresos \\
+- pagos\_salud \\
+- aporte\_pensiones \\
+}
+{%
++ calcular\_salario\_mensual() \\
+}
+
+\clasebox{Nomina}
+{%
+- empleados \\
+}
+{%
++ agregar() \\
++ calcular\_total() \\
++ guardar\_archivo() \\
+}
+
+\clasebox{VentanaPrincipal}
+{%
+- nomina \\
+- lbl\_estado \\
+}
+{%
++ \_crear\_menu() \\
++ abrir\_agregar() \\
++ abrir\_calcular() \\
++ action\_guardar() \\
++ actualizar\_estado() \\
+}
+
+\clasebox{VentanaAgregarEmpleado}
+{%
+- txt\_nombre \\
+- txt\_apellidos \\
+- lst\_cargo \\
+- genero \\
+- spn\_dias \\
+- entradas\_valores \\
+}
+{%
++ \_crear\_componentes() \\
++ action\_agregar() \\
+}
+
+\clasebox{VentanaCalcularNomina}
+{%
+\textit{(sin atributos propios)} \\
+}
+{%
++ \_crear\_componentes() \\
+}
+
+\noindent \textbf{Relaciones:}
+\begin{itemize}
+    \item \texttt{Nomina} contiene varios objetos \texttt{Empleado} (composición): los guarda en su lista \texttt{empleados} y les pide su salario para sumar el total.
+    \item \texttt{Empleado} calcula su propio salario mensual, de modo que la fórmula vive en una sola parte del programa.
+    \item \texttt{VentanaPrincipal} hereda de \texttt{tk.Tk} y es la dueña del objeto \texttt{Nomina}.
+    \item \texttt{VentanaAgregarEmpleado} y \texttt{VentanaCalcularNomina} heredan de \texttt{tk.Toplevel}: son las ventanas que abre cada ítem del menú.
+\end{itemize}
+
+\newpage
+\subsection{Diagrama de casos de uso}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Caso de uso} & CU-01: Agregar un empleado \\
+\midrule
+\textbf{Actor} & Usuario (área de nómina) \\
+\textbf{Precondición} & El programa está en ejecución. \\
+\textbf{Flujo principal} & 1. El usuario escoge \textit{Agregar empleado} en el menú. \newline 2. El sistema abre la ventana con el formulario. \newline 3. El usuario ingresa los datos y presiona \textit{Agregar empleado}. \newline 4. El sistema valida que el nombre y los apellidos estén diligenciados. \newline 5. El sistema valida que los valores en pesos sean numéricos. \newline 6. El sistema agrega el empleado a la nómina y confirma el registro. \\
+\textbf{Flujo alterno A} & En el paso 4, si falta el nombre o los apellidos, el sistema muestra la alerta correspondiente y el empleado no se agrega. \\
+\textbf{Flujo alterno B} & En el paso 5, si algún valor no es numérico, el sistema muestra la alerta \textit{``Los valores en pesos deben ser numéricos''}. \\
+\textbf{Postcondición} & El empleado queda registrado y el contador de la ventana principal aumenta. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Caso de uso} & CU-02: Calcular la nómina \\
+\midrule
+\textbf{Actor} & Usuario \\
+\textbf{Precondición} & Existe al menos un empleado registrado. \\
+\textbf{Flujo principal} & 1. El usuario escoge \textit{Calcular nómina} en el menú. \newline 2. El sistema calcula el salario mensual de cada empleado. \newline 3. El sistema muestra una tabla con una fila por empleado. \newline 4. El sistema suma los salarios y muestra el total de la empresa. \\
+\textbf{Flujo alterno A} & En el paso 1, si no hay empleados, el sistema avisa que primero debe agregarlos y no abre la ventana. \\
+\textbf{Postcondición} & La tabla y el total quedan visibles. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Caso de uso} & CU-03: Guardar el archivo de la nómina \\
+\midrule
+\textbf{Actor} & Usuario \\
+\textbf{Precondición} & Existe al menos un empleado registrado. \\
+\textbf{Flujo principal} & 1. El usuario escoge \textit{Guardar archivo} en el menú. \newline 2. El sistema solicita la carpeta de destino. \newline 3. El usuario selecciona la carpeta. \newline 4. El sistema genera el archivo \texttt{Nómina.txt} con los datos de cada empleado, su sueldo mensual y el total. \newline 5. El sistema informa la ruta del archivo generado. \\
+\textbf{Flujo alterno A} & En el paso 3, si el usuario cancela, no se genera ningún archivo. \\
+\textbf{Flujo alterno B} & En el paso 4, si no se puede escribir en la carpeta, el sistema muestra el error correspondiente. \\
+\textbf{Postcondición} & El archivo queda creado en la carpeta escogida. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Interfaz de usuario}
+\noindent La barra de menús se construye con la clase \texttt{tk.Menu}. En macOS, donde se tomaron estas capturas, el sistema operativo integra esa barra en la franja superior de la pantalla, mientras que en Windows aparece dentro de la propia ventana.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.52\textwidth]{nomina_principal.png}
+    \caption{Ventana principal del programa de nómina.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.46\textwidth]{nomina_agregar.png}
+    \caption{Formulario para agregar un empleado, con la lista de cargos, el género y el selector de días trabajados.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{nomina_tabla.png}
+    \caption{Nómina calculada: una fila por empleado y el total de la empresa.}
+\end{figure}
+
+\subsection{Código fuente}
+\begin{lstlisting}
+import tkinter as tk
+from tkinter import filedialog, messagebox, ttk
+import os
+
+# ==========================================
+# CLASES LÓGICAS (Modelo)
+# ==========================================
+class Empleado:
+    """Empleado de la empresa y cálculo de su salario mensual."""
+
+    def __init__(self, nombre, apellidos, cargo, genero, salario_dia,
+                 dias_trabajados, otros_ingresos, pagos_salud, aporte_pensiones):
+        self.nombre = nombre
+        self.apellidos = apellidos
+        self.cargo = cargo
+        self.genero = genero
+        self.salario_dia = salario_dia
+        self.dias_trabajados = dias_trabajados
+        self.otros_ingresos = otros_ingresos
+        self.pagos_salud = pagos_salud
+        self.aporte_pensiones = aporte_pensiones
+
+    def calcular_salario_mensual(self):
+        # (días trabajados * salario por día) + otros ingresos
+        #   - pagos por salud - aporte a pensiones
+        return ((self.dias_trabajados * self.salario_dia) + self.otros_ingresos
+                - self.pagos_salud - self.aporte_pensiones)
+
+class Nomina:
+    """Conjunto de empleados de la empresa."""
+
+    def __init__(self):
+        self.empleados = []
+
+    def agregar(self, empleado):
+        self.empleados.append(empleado)
+
+    def calcular_total(self):
+        """Suma los salarios mensuales de todos los empleados."""
+        return sum(empleado.calcular_salario_mensual() for empleado in self.empleados)
+
+    def guardar_archivo(self, carpeta):
+        """Genera el archivo Nómina.txt en la carpeta indicada."""
+        ruta = os.path.join(carpeta, "Nómina.txt")
+        with open(ruta, "w", encoding="utf-8") as archivo:
+            archivo.write("NÓMINA DE LA EMPRESA\n")
+            archivo.write("=" * 60 + "\n\n")
+            for empleado in self.empleados:
+                archivo.write(f"Nombre: {empleado.nombre} {empleado.apellidos}\n")
+                archivo.write(f"Cargo: {empleado.cargo}\n")
+                archivo.write(f"Género: {empleado.genero}\n")
+                archivo.write(f"Salario por día: ${empleado.salario_dia:,.2f}\n")
+                archivo.write(f"Días trabajados: {empleado.dias_trabajados}\n")
+                archivo.write(f"Otros ingresos: ${empleado.otros_ingresos:,.2f}\n")
+                archivo.write(f"Pagos por salud: ${empleado.pagos_salud:,.2f}\n")
+                archivo.write(f"Aporte a pensiones: ${empleado.aporte_pensiones:,.2f}\n")
+                archivo.write(f"Salario mensual: ${empleado.calcular_salario_mensual():,.2f}\n")
+                archivo.write("-" * 60 + "\n")
+            archivo.write(f"\nTOTAL NÓMINA: ${self.calcular_total():,.2f}\n")
+        return ruta
+
+# ==========================================
+# INTERFAZ GRÁFICA (Tkinter)
+# ==========================================
+COLOR_FONDO = "#e3f2fd"
+COLOR_TEXTO = "#0d47a1"
+
+def configurar_estilos(ventana):
+    """Define el estilo azul de los botones.
+
+    Se usa ttk con el tema "clam" porque los botones tk no admiten colores
+    de fondo en macOS y el texto blanco quedaría ilegible.
+    """
+    estilo = ttk.Style(ventana)
+    estilo.theme_use("clam")
+    estilo.configure("Azul.TButton", background="#2196f3", foreground="white",
+                     font=("Arial", 10, "bold"), borderwidth=0, focuscolor="#2196f3")
+    estilo.map("Azul.TButton", background=[("active", "#1565c0")])
+
+class VentanaPrincipal(tk.Tk):
+    """Ventana principal con la barra de menús del programa."""
+
+    def __init__(self):
+        super().__init__()
+        self.title("Nómina de Empleados")
+        self.geometry("460x240")
+        self.resizable(False, False)
+        self.configure(bg=COLOR_FONDO)
+
+        self.nomina = Nomina()
+
+        configurar_estilos(self)
+        self._crear_menu()
+        self._crear_componentes()
+        self.eval('tk::PlaceWindow . center')
+
+    def _crear_menu(self):
+        barra = tk.Menu(self)
+
+        menu_nomina = tk.Menu(barra, tearoff=0)
+        menu_nomina.add_command(label="Agregar empleado", command=self.abrir_agregar)
+        menu_nomina.add_command(label="Calcular nómina", command=self.abrir_calcular)
+        menu_nomina.add_command(label="Guardar archivo", command=self.action_guardar)
+        menu_nomina.add_separator()
+        menu_nomina.add_command(label="Salir", command=self.destroy)
+
+        barra.add_cascade(label="Nómina", menu=menu_nomina)
+        self.config(menu=barra)
+
+    def _crear_componentes(self):
+        tk.Label(self, text="Nómina de Empleados", bg=COLOR_FONDO, fg=COLOR_TEXTO,
+                 font=("Arial", 15, "bold")).pack(pady=20)
+        tk.Label(self, text="Use el menú Nómina para agregar empleados,\n"
+                            "calcular la nómina y guardar el archivo.",
+                 bg=COLOR_FONDO, fg=COLOR_TEXTO, justify="center").pack()
+
+        self.lbl_estado = tk.Label(self, text="Empleados registrados: 0",
+                                   bg=COLOR_FONDO, fg=COLOR_TEXTO,
+                                   font=("Arial", 11, "bold"))
+        self.lbl_estado.pack(pady=25)
+
+    def abrir_agregar(self):
+        VentanaAgregarEmpleado(self)
+
+    def abrir_calcular(self):
+        if not self.nomina.empleados:
+            messagebox.showwarning("Sin empleados", "Primero debe agregar empleados.")
+            return
+        VentanaCalcularNomina(self)
+
+    def action_guardar(self):
+        """Pide una carpeta y genera en ella el archivo Nómina.txt."""
+        if not self.nomina.empleados:
+            messagebox.showwarning("Sin empleados", "Primero debe agregar empleados.")
+            return
+
+        carpeta = filedialog.askdirectory(title="Seleccione la carpeta donde guardar el archivo")
+        if not carpeta:
+            return
+
+        try:
+            ruta = self.nomina.guardar_archivo(carpeta)
+            messagebox.showinfo("Archivo guardado", f"Se generó el archivo:\n{ruta}")
+        except OSError:
+            messagebox.showerror("Error", "No se pudo escribir el archivo en esa carpeta.")
+
+    def actualizar_estado(self):
+        self.lbl_estado.config(
+            text=f"Empleados registrados: {len(self.nomina.empleados)}")
+
+class VentanaAgregarEmpleado(tk.Toplevel):
+    """Ventana con el formulario de datos de un empleado."""
+
+    CARGOS = ["Directivo", "Estratégico", "Operativo"]
+
+    def __init__(self, principal):
+        super().__init__(principal)
+        self.principal = principal
+
+        self.title("Agregar empleado")
+        self.geometry("420x480")
+        self.resizable(False, False)
+        self.configure(bg=COLOR_FONDO)
+
+        self._crear_componentes()
+
+    def _crear_componentes(self):
+        campo_style = {"bg": COLOR_FONDO, "fg": COLOR_TEXTO, "anchor": "w"}
+
+        # --- Datos de texto ---
+        tk.Label(self, text="Nombre:", **campo_style).place(x=20, y=20, width=150, height=25)
+        self.txt_nombre = tk.Entry(self, bd=1, relief="solid")
+        self.txt_nombre.place(x=180, y=20, width=215, height=25)
+
+        tk.Label(self, text="Apellidos:", **campo_style).place(x=20, y=55, width=150, height=25)
+        self.txt_apellidos = tk.Entry(self, bd=1, relief="solid")
+        self.txt_apellidos.place(x=180, y=55, width=215, height=25)
+
+        # --- Cargo: lista de selección ---
+        tk.Label(self, text="Cargo:", **campo_style).place(x=20, y=90, width=150, height=25)
+        self.lst_cargo = tk.Listbox(self, height=3, exportselection=False, bd=1, relief="solid")
+        for cargo in self.CARGOS:
+            self.lst_cargo.insert(tk.END, cargo)
+        self.lst_cargo.selection_set(0)
+        self.lst_cargo.place(x=180, y=90, width=215, height=60)
+
+        # --- Género: opciones excluyentes ---
+        tk.Label(self, text="Género:", **campo_style).place(x=20, y=160, width=150, height=25)
+        self.genero = tk.StringVar(value="Masculino")
+        tk.Radiobutton(self, text="Masculino", variable=self.genero, value="Masculino",
+                       bg=COLOR_FONDO, fg=COLOR_TEXTO, selectcolor=COLOR_FONDO
+                       ).place(x=180, y=160, width=100, height=25)
+        tk.Radiobutton(self, text="Femenino", variable=self.genero, value="Femenino",
+                       bg=COLOR_FONDO, fg=COLOR_TEXTO, selectcolor=COLOR_FONDO
+                       ).place(x=290, y=160, width=100, height=25)
+
+        # --- Días trabajados: selector numérico de 1 a 31 ---
+        tk.Label(self, text="Días trabajados:", **campo_style).place(x=20, y=195, width=150, height=25)
+        self.spn_dias = tk.Spinbox(self, from_=1, to=31, bd=1, relief="solid")
+        self.spn_dias.place(x=180, y=195, width=215, height=25)
+
+        # --- Valores en pesos ---
+        etiquetas = ["Salario por día:", "Otros ingresos:", "Pagos por salud:", "Aporte pensiones:"]
+        self.entradas_valores = []
+        for i, texto in enumerate(etiquetas):
+            tk.Label(self, text=texto, **campo_style).place(x=20, y=235 + (i * 35), width=150, height=25)
+            txt_entry = tk.Entry(self, bd=1, relief="solid")
+            txt_entry.insert(0, "0")
+            txt_entry.place(x=180, y=235 + (i * 35), width=215, height=25)
+            self.entradas_valores.append(txt_entry)
+
+        ttk.Button(self, text="Agregar empleado", command=self.action_agregar,
+                   style="Azul.TButton").place(x=110, y=400, width=200, height=35)
+
+    def action_agregar(self):
+        """Valida los datos y agrega el empleado a la nómina."""
+        nombre = self.txt_nombre.get().strip()
+        apellidos = self.txt_apellidos.get().strip()
+
+        if not nombre or not apellidos:
+            messagebox.showwarning("Datos incompletos",
+                                   "El nombre y los apellidos son obligatorios.")
+            return
+
+        try:
+            valores = [float(entrada.get()) for entrada in self.entradas_valores]
+            dias = int(self.spn_dias.get())
+        except ValueError:
+            messagebox.showerror("Error", "Los valores en pesos deben ser numéricos.")
+            return
+
+        salario_dia, otros_ingresos, pagos_salud, aporte_pensiones = valores
+        cargo = self.CARGOS[self.lst_cargo.curselection()[0]]
+
+        empleado = Empleado(nombre, apellidos, cargo, self.genero.get(), salario_dia,
+                            dias, otros_ingresos, pagos_salud, aporte_pensiones)
+        self.principal.nomina.agregar(empleado)
+        self.principal.actualizar_estado()
+
+        messagebox.showinfo("Empleado agregado",
+                            f"{nombre} {apellidos} fue agregado a la nómina.")
+        self.destroy()
+
+class VentanaCalcularNomina(tk.Toplevel):
+    """Ventana que muestra la nómina en formato de tabla."""
+
+    def __init__(self, principal):
+        super().__init__(principal)
+        self.principal = principal
+
+        self.title("Calcular nómina")
+        self.geometry("520x340")
+        self.resizable(False, False)
+        self.configure(bg=COLOR_FONDO)
+
+        self._crear_componentes()
+
+    def _crear_componentes(self):
+        tk.Label(self, text="Nómina de la empresa", bg=COLOR_FONDO, fg=COLOR_TEXTO,
+                 font=("Arial", 12, "bold")).pack(pady=10)
+
+        # Cada fila de la tabla corresponde a un empleado
+        tabla = ttk.Treeview(self, columns=("nombres", "apellidos", "sueldo"),
+                             show="headings", height=9)
+        tabla.heading("nombres", text="Nombres")
+        tabla.heading("apellidos", text="Apellidos")
+        tabla.heading("sueldo", text="Sueldo mensual")
+        tabla.column("nombres", width=150)
+        tabla.column("apellidos", width=170)
+        tabla.column("sueldo", width=150, anchor="e")
+
+        for empleado in self.principal.nomina.empleados:
+            tabla.insert("", tk.END, values=(
+                empleado.nombre, empleado.apellidos,
+                f"${empleado.calcular_salario_mensual():,.2f}"))
+
+        tabla.pack(padx=15)
+
+        total = self.principal.nomina.calcular_total()
+        tk.Label(self, text=f"Total nómina de la empresa: ${total:,.2f}",
+                 bg=COLOR_FONDO, fg=COLOR_TEXTO,
+                 font=("Arial", 11, "bold")).pack(pady=15)
+
+# ==========================================
+# BLOQUE PRINCIPAL
+# ==========================================
+if __name__ == "__main__":
+    app = VentanaPrincipal()
+    app.mainloop()
+\end{lstlisting}
+
+\newpage
+% ---------------------------------------------------------
+% EJERCICIO 5.2
+% ---------------------------------------------------------
+\section{Ejercicio 8.5. Gestión de contenidos: Hotel}
+
+\subsection{Enunciado}
+Se requiere un programa que permita gestionar el ingreso y la salida de los huéspedes de un
+hotel. El hotel contiene diez habitaciones simples: las primeras cinco tienen un precio de
+\$120\,000 por día y las otras cinco, \$160\,000 por día. El programa cuenta con dos opciones
+de menú:
+
+\begin{itemize}
+    \item \textbf{Consultar habitaciones:} genera una ventana que presenta las diez habitaciones
+          y su estado, disponible o no disponible. El usuario selecciona el número de la
+          habitación a ocupar; si escoge una ocupada se genera el mensaje de error
+          correspondiente. Luego el programa abre una ventana donde se ingresan la fecha de
+          ingreso y los datos del huésped (nombre, apellidos y número de documento). Los campos
+          son obligatorios y se validan antes de registrar. Si el registro es correcto se genera
+          el mensaje correspondiente y la habitación pasa a aparecer como no disponible.
+    \item \textbf{Salida de huéspedes:} genera una ventana donde se solicita el número de la
+          habitación a entregar. Si la habitación no está ocupada, o se ingresa un dato
+          incorrecto, se genera el mensaje de error correspondiente. Si el número es correcto se
+          abre una nueva ventana que identifica la habitación y solicita la fecha de salida, que
+          debe ser mayor a la fecha de ingreso. Si la fecha es correcta se habilita un botón que
+          calcula el total de días de alojamiento y el total a pagar. Al presionar
+          \textit{Registrar salida} la habitación queda disponible.
+\end{itemize}
+
+\noindent Se deben utilizar los organizadores de componentes que se consideren convenientes para
+disponer los elementos visuales de cada ventana.
+
+\noindent \textbf{Enlace al repositorio en GitHub:} \\
+\url{https://github.com/NatoRemolina/UNAL-Programacion-Orientada-a-Objetos/blob/main/actividad-05/ejercicio2.py}
+
+\subsection{Diagrama de clases}
+\clasebox{Huesped}
+{%
+- nombre \\
+- apellidos \\
+- documento \\
+}
+{%
+
+}
+
+\clasebox{Habitacion}
+{%
+- numero \\
+- precio\_dia \\
+- huesped \\
+- fecha\_ingreso \\
+}
+{%
++ esta\_disponible() \\
++ estado() \\
++ ocupar() \\
++ calcular\_dias() \\
++ calcular\_total() \\
++ liberar() \\
+}
+
+\clasebox{Hotel}
+{%
+- habitaciones \\
+}
+{%
++ buscar() \\
++ habitaciones\_ocupadas() \\
+}
+
+\clasebox{VentanaPrincipal}
+{%
+- hotel \\
+- lbl\_estado \\
+}
+{%
++ \_crear\_menu() \\
++ abrir\_habitaciones() \\
++ abrir\_salida() \\
++ actualizar\_estado() \\
+}
+
+\clasebox{VentanaHabitaciones}
+{%
+- tabla \\
+}
+{%
++ \_crear\_componentes() \\
++ action\_ocupar() \\
++ refrescar() \\
+}
+
+\clasebox{VentanaRegistro}
+{%
+- habitacion \\
+- entradas \\
+}
+{%
++ \_crear\_componentes() \\
++ action\_registrar() \\
+}
+
+\clasebox{VentanaSalida}
+{%
+- txt\_numero \\
+}
+{%
++ \_crear\_componentes() \\
++ action\_continuar() \\
+}
+
+\clasebox{VentanaCalculoSalida}
+{%
+- habitacion \\
+- txt\_fecha \\
+- lbl\_resultado \\
+- btn\_registrar \\
+- total \\
+}
+{%
++ \_crear\_componentes() \\
++ action\_calcular() \\
++ action\_registrar() \\
+}
+
+\noindent \textbf{Relaciones:}
+\begin{itemize}
+    \item \texttt{Hotel} contiene diez objetos \texttt{Habitacion} (composición), creados en su constructor con el precio que corresponde a cada una.
+    \item \texttt{Habitacion} se asocia con un \texttt{Huesped} mientras está ocupada; al liberarse, esa asociación desaparece.
+    \item \texttt{Habitacion} es quien valida su propio estado: no se deja ocupar dos veces y no calcula días con una fecha de salida anterior al ingreso.
+    \item \texttt{VentanaPrincipal} hereda de \texttt{tk.Tk}; las otras cuatro ventanas heredan de \texttt{tk.Toplevel} y se abren en cadena: habitaciones $\rightarrow$ registro, y salida $\rightarrow$ cálculo.
+\end{itemize}
+
+\newpage
+\subsection{Diagrama de casos de uso}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Caso de uso} & CU-01: Consultar y ocupar una habitación \\
+\midrule
+\textbf{Actor} & Recepcionista del hotel \\
+\textbf{Precondición} & El programa está en ejecución. \\
+\textbf{Flujo principal} & 1. El usuario escoge \textit{Consultar habitaciones} en el menú. \newline 2. El sistema muestra las diez habitaciones con su precio y su estado. \newline 3. El usuario selecciona una habitación y presiona \textit{Ocupar}. \newline 4. El sistema verifica que la habitación esté disponible. \newline 5. El sistema abre la ventana de registro del huésped. \newline 6. El usuario ingresa la fecha de ingreso, el nombre, los apellidos y el documento. \newline 7. El sistema valida que ningún campo esté vacío y que la fecha sea válida. \newline 8. El sistema registra el ingreso y confirma la operación. \\
+\textbf{Flujo alterno A} & En el paso 3, si no hay ninguna habitación seleccionada, el sistema lo advierte. \\
+\textbf{Flujo alterno B} & En el paso 4, si la habitación ya está ocupada, el sistema muestra el error \textit{``La habitación no está disponible''}. \\
+\textbf{Flujo alterno C} & En el paso 7, si falta algún campo o la fecha no tiene el formato AAAA-MM-DD, el sistema muestra el error y no registra el ingreso. \\
+\textbf{Postcondición} & La habitación aparece como \textit{No disponible} en la consulta. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Caso de uso} & CU-02: Registrar la salida de un huésped \\
+\midrule
+\textbf{Actor} & Recepcionista del hotel \\
+\textbf{Precondición} & La habitación está ocupada. \\
+\textbf{Flujo principal} & 1. El usuario escoge \textit{Salida de huéspedes} en el menú. \newline 2. El usuario ingresa el número de la habitación a entregar. \newline 3. El sistema verifica que la habitación exista y esté ocupada. \newline 4. El sistema muestra los datos del huésped y solicita la fecha de salida. \newline 5. El usuario ingresa la fecha y presiona \textit{Calcular total}. \newline 6. El sistema valida que la fecha sea mayor a la de ingreso. \newline 7. El sistema calcula los días de alojamiento y el total a pagar, y habilita el botón \textit{Registrar salida}. \newline 8. El usuario presiona \textit{Registrar salida} y el sistema libera la habitación. \\
+\textbf{Flujo alterno A} & En el paso 3, si el dato no es un número o la habitación no existe, el sistema muestra el error correspondiente. \\
+\textbf{Flujo alterno B} & En el paso 3, si la habitación no está ocupada, el sistema muestra el error \textit{``La habitación no está ocupada''}. \\
+\textbf{Flujo alterno C} & En el paso 6, si la fecha de salida no es mayor a la de ingreso, el sistema muestra el error y el botón de registrar permanece deshabilitado. \\
+\textbf{Postcondición} & La habitación vuelve a estar disponible. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Interfaz de usuario}
+\noindent La barra de menús se construye con la clase \texttt{tk.Menu}. En macOS, donde se tomaron estas capturas, el sistema operativo integra esa barra en la franja superior de la pantalla, mientras que en Windows aparece dentro de la propia ventana.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.52\textwidth]{hotel_principal.png}
+    \caption{Ventana principal del programa del hotel.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.56\textwidth]{hotel_habitaciones.png}
+    \caption{Las diez habitaciones con su precio y su estado. La habitación 3 aparece como no disponible.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{hotel_registro.png}
+    \caption{Registro del huésped que ocupa una habitación.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.50\textwidth]{hotel_salida.png}
+    \caption{Cálculo de los días de alojamiento y del total a pagar antes de registrar la salida.}
+\end{figure}
+
+\subsection{Código fuente}
+\begin{lstlisting}
+import tkinter as tk
+from tkinter import messagebox, ttk
+from datetime import date
+
+# ==========================================
+# CLASES LÓGICAS (Modelo)
+# ==========================================
+class Huesped:
+    """Persona que se aloja en una habitación del hotel."""
+
+    def __init__(self, nombre, apellidos, documento):
+        self.nombre = nombre
+        self.apellidos = apellidos
+        self.documento = documento
+
+class Habitacion:
+    """Habitación simple del hotel, con su precio por día y su estado."""
+
+    def __init__(self, numero, precio_dia):
+        self.numero = numero
+        self.precio_dia = precio_dia
+        self.huesped = None
+        self.fecha_ingreso = None
+
+    def esta_disponible(self):
+        return self.huesped is None
+
+    def estado(self):
+        return "Disponible" if self.esta_disponible() else "No disponible"
+
+    def ocupar(self, huesped, fecha_ingreso):
+        """Registra el ingreso de un huésped a la habitación."""
+        if not self.esta_disponible():
+            raise ValueError(f"La habitación {self.numero} ya está ocupada")
+        self.huesped = huesped
+        self.fecha_ingreso = fecha_ingreso
+
+    def calcular_dias(self, fecha_salida):
+        """Días de alojamiento entre el ingreso y la salida."""
+        if fecha_salida <= self.fecha_ingreso:
+            raise ValueError("La fecha de salida debe ser mayor a la fecha de ingreso")
+        return (fecha_salida - self.fecha_ingreso).days
+
+    def calcular_total(self, fecha_salida):
+        """Total a pagar por el alojamiento."""
+        return self.calcular_dias(fecha_salida) * self.precio_dia
+
+    def liberar(self):
+        """Deja la habitación disponible de nuevo."""
+        self.huesped = None
+        self.fecha_ingreso = None
+
+class Hotel:
+    """Hotel con diez habitaciones simples.
+    Las cinco primeras cuestan $120 000 por día y las otras cinco, $160 000."""
+
+    PRECIO_BAJO = 120000
+    PRECIO_ALTO = 160000
+
+    def __init__(self):
+        self.habitaciones = []
+        for numero in range(1, 11):
+            precio = self.PRECIO_BAJO if numero <= 5 else self.PRECIO_ALTO
+            self.habitaciones.append(Habitacion(numero, precio))
+
+    def buscar(self, numero):
+        """Retorna la habitación con ese número."""
+        for habitacion in self.habitaciones:
+            if habitacion.numero == numero:
+                return habitacion
+        raise ValueError(f"No existe la habitación {numero}")
+
+    def habitaciones_ocupadas(self):
+        return [h for h in self.habitaciones if not h.esta_disponible()]
+
+# ==========================================
+# INTERFAZ GRÁFICA (Tkinter)
+# ==========================================
+COLOR_FONDO = "#e3f2fd"
+COLOR_TEXTO = "#0d47a1"
+
+def configurar_estilos(ventana):
+    """Define el estilo azul de los botones.
+
+    Se usa ttk con el tema "clam" porque los botones tk no admiten colores
+    de fondo en macOS y el texto blanco quedaría ilegible.
+    """
+    estilo = ttk.Style(ventana)
+    estilo.theme_use("clam")
+    estilo.configure("Azul.TButton", background="#2196f3", foreground="white",
+                     font=("Arial", 10, "bold"), borderwidth=0, focuscolor="#2196f3")
+    estilo.map("Azul.TButton", background=[("active", "#1565c0")])
+
+def leer_fecha(texto):
+    """Convierte un texto con formato AAAA-MM-DD en una fecha."""
+    try:
+        return date.fromisoformat(texto.strip())
+    except ValueError:
+        raise ValueError("La fecha debe tener el formato AAAA-MM-DD")
+
+class VentanaPrincipal(tk.Tk):
+    """Ventana principal con la barra de menús del programa."""
+
+    def __init__(self):
+        super().__init__()
+        self.title("Gestión del Hotel")
+        self.geometry("460x240")
+        self.resizable(False, False)
+        self.configure(bg=COLOR_FONDO)
+
+        self.hotel = Hotel()
+
+        configurar_estilos(self)
+        self._crear_menu()
+        self._crear_componentes()
+        self.eval('tk::PlaceWindow . center')
+
+    def _crear_menu(self):
+        barra = tk.Menu(self)
+
+        menu_hotel = tk.Menu(barra, tearoff=0)
+        menu_hotel.add_command(label="Consultar habitaciones", command=self.abrir_habitaciones)
+        menu_hotel.add_command(label="Salida de huéspedes", command=self.abrir_salida)
+        menu_hotel.add_separator()
+        menu_hotel.add_command(label="Salir", command=self.destroy)
+
+        barra.add_cascade(label="Hotel", menu=menu_hotel)
+        self.config(menu=barra)
+
+    def _crear_componentes(self):
+        tk.Label(self, text="Gestión del Hotel", bg=COLOR_FONDO, fg=COLOR_TEXTO,
+                 font=("Arial", 15, "bold")).pack(pady=20)
+        tk.Label(self, text="Use el menú Hotel para consultar las habitaciones\n"
+                            "y para registrar la salida de los huéspedes.",
+                 bg=COLOR_FONDO, fg=COLOR_TEXTO, justify="center").pack()
+
+        self.lbl_estado = tk.Label(self, text="", bg=COLOR_FONDO, fg=COLOR_TEXTO,
+                                   font=("Arial", 11, "bold"))
+        self.lbl_estado.pack(pady=25)
+        self.actualizar_estado()
+
+    def actualizar_estado(self):
+        ocupadas = len(self.hotel.habitaciones_ocupadas())
+        self.lbl_estado.config(text=f"Habitaciones ocupadas: {ocupadas} de 10")
+
+    def abrir_habitaciones(self):
+        VentanaHabitaciones(self)
+
+    def abrir_salida(self):
+        VentanaSalida(self)
+
+class VentanaHabitaciones(tk.Toplevel):
+    """Ventana que presenta las diez habitaciones y su estado."""
+
+    def __init__(self, principal):
+        super().__init__(principal)
+        self.principal = principal
+
+        self.title("Consultar habitaciones")
+        self.geometry("460x370")
+        self.resizable(False, False)
+        self.configure(bg=COLOR_FONDO)
+
+        self._crear_componentes()
+
+    def _crear_componentes(self):
+        tk.Label(self, text="Habitaciones del hotel", bg=COLOR_FONDO, fg=COLOR_TEXTO,
+                 font=("Arial", 12, "bold")).pack(pady=10)
+
+        self.tabla = ttk.Treeview(self, columns=("numero", "precio", "estado"),
+                                  show="headings", height=10)
+        self.tabla.heading("numero", text="Habitación")
+        self.tabla.heading("precio", text="Precio por día")
+        self.tabla.heading("estado", text="Estado")
+        self.tabla.column("numero", width=100, anchor="center")
+        self.tabla.column("precio", width=150, anchor="e")
+        self.tabla.column("estado", width=150, anchor="center")
+
+        for habitacion in self.principal.hotel.habitaciones:
+            self.tabla.insert("", tk.END, values=(
+                habitacion.numero, f"${habitacion.precio_dia:,}", habitacion.estado()))
+
+        self.tabla.pack(padx=15)
+
+        ttk.Button(self, text="Ocupar habitación seleccionada",
+                   command=self.action_ocupar, style="Azul.TButton").pack(pady=15)
+
+    def action_ocupar(self):
+        """Valida la habitación escogida y abre el registro del huésped."""
+        seleccion = self.tabla.selection()
+        if not seleccion:
+            messagebox.showwarning("Sin selección",
+                                   "Debe seleccionar el número de la habitación a ocupar.")
+            return
+
+        numero = int(self.tabla.item(seleccion[0])["values"][0])
+        habitacion = self.principal.hotel.buscar(numero)
+
+        if not habitacion.esta_disponible():
+            messagebox.showerror("Habitación ocupada",
+                                 f"La habitación {numero} no está disponible.")
+            return
+
+        VentanaRegistro(self.principal, habitacion, self)
+
+    def refrescar(self):
+        """Vuelve a cargar la tabla con el estado actual de las habitaciones."""
+        for fila in self.tabla.get_children():
+            self.tabla.delete(fila)
+        for habitacion in self.principal.hotel.habitaciones:
+            self.tabla.insert("", tk.END, values=(
+                habitacion.numero, f"${habitacion.precio_dia:,}", habitacion.estado()))
+
+class VentanaRegistro(tk.Toplevel):
+    """Ventana donde se ingresan la fecha de ingreso y los datos del huésped."""
+
+    def __init__(self, principal, habitacion, ventana_habitaciones):
+        super().__init__(principal)
+        self.principal = principal
+        self.habitacion = habitacion
+        self.ventana_habitaciones = ventana_habitaciones
+
+        self.title(f"Registro - Habitación {habitacion.numero}")
+        self.geometry("380x290")
+        self.resizable(False, False)
+        self.configure(bg=COLOR_FONDO)
+
+        self._crear_componentes()
+
+    def _crear_componentes(self):
+        campo_style = {"bg": COLOR_FONDO, "fg": COLOR_TEXTO, "anchor": "w"}
+
+        tk.Label(self, text=f"Habitación {self.habitacion.numero} · "
+                            f"${self.habitacion.precio_dia:,} por día",
+                 bg=COLOR_FONDO, fg=COLOR_TEXTO,
+                 font=("Arial", 11, "bold")).place(x=20, y=15, width=340, height=25)
+
+        etiquetas = ["Fecha ingreso:", "Nombre:", "Apellidos:", "Documento:"]
+        self.entradas = []
+        for i, texto in enumerate(etiquetas):
+            tk.Label(self, text=texto, **campo_style).place(x=20, y=60 + (i * 35), width=120, height=25)
+            txt_entry = tk.Entry(self, bd=1, relief="solid")
+            txt_entry.place(x=150, y=60 + (i * 35), width=210, height=25)
+            self.entradas.append(txt_entry)
+
+        # La fecha de ingreso se sugiere con la fecha de hoy
+        self.entradas[0].insert(0, date.today().isoformat())
+
+        tk.Label(self, text="Formato de fecha: AAAA-MM-DD", bg=COLOR_FONDO,
+                 fg=COLOR_TEXTO).place(x=150, y=200, width=210, height=20)
+
+        ttk.Button(self, text="Registrar ingreso", command=self.action_registrar,
+                   style="Azul.TButton").place(x=90, y=235, width=200, height=35)
+
+    def action_registrar(self):
+        """Valida los campos obligatorios y ocupa la habitación."""
+        fecha_texto, nombre, apellidos, documento = [e.get().strip() for e in self.entradas]
+
+        if not fecha_texto or not nombre or not apellidos or not documento:
+            messagebox.showwarning("Datos incompletos",
+                                   "Todos los campos son obligatorios.")
+            return
+
+        try:
+            fecha_ingreso = leer_fecha(fecha_texto)
+            huesped = Huesped(nombre, apellidos, documento)
+            self.habitacion.ocupar(huesped, fecha_ingreso)
+        except ValueError as excepcion:
+            messagebox.showerror("Error en el registro", str(excepcion))
+            return
+
+        messagebox.showinfo("Registro correcto",
+                            f"{nombre} {apellidos} ocupa la habitación "
+                            f"{self.habitacion.numero} desde el {fecha_ingreso}.")
+        self.ventana_habitaciones.refrescar()
+        self.principal.actualizar_estado()
+        self.destroy()
+
+class VentanaSalida(tk.Toplevel):
+    """Ventana donde se solicita el número de habitación a entregar."""
+
+    def __init__(self, principal):
+        super().__init__(principal)
+        self.principal = principal
+
+        self.title("Salida de huéspedes")
+        self.geometry("380x200")
+        self.resizable(False, False)
+        self.configure(bg=COLOR_FONDO)
+
+        self._crear_componentes()
+
+    def _crear_componentes(self):
+        tk.Label(self, text="Número de habitación a entregar:", bg=COLOR_FONDO,
+                 fg=COLOR_TEXTO, font=("Arial", 11, "bold")
+                 ).place(x=20, y=30, width=340, height=25)
+
+        self.txt_numero = tk.Entry(self, bd=1, relief="solid", justify="center")
+        self.txt_numero.place(x=130, y=70, width=120, height=30)
+
+        ttk.Button(self, text="Continuar", command=self.action_continuar,
+                   style="Azul.TButton").place(x=90, y=125, width=200, height=35)
+
+    def action_continuar(self):
+        """Valida el número ingresado y abre el cálculo de la salida."""
+        try:
+            numero = int(self.txt_numero.get().strip())
+            habitacion = self.principal.hotel.buscar(numero)
+        except ValueError as excepcion:
+            mensaje = str(excepcion)
+            if "invalid literal" in mensaje:
+                mensaje = "Debe ingresar un número de habitación válido."
+            messagebox.showerror("Dato incorrecto", mensaje)
+            return
+
+        if habitacion.esta_disponible():
+            messagebox.showerror("Habitación libre",
+                                 f"La habitación {numero} no está ocupada.")
+            return
+
+        VentanaCalculoSalida(self.principal, habitacion, self)
+
+class VentanaCalculoSalida(tk.Toplevel):
+    """Ventana que calcula los días de alojamiento y el total a pagar."""
+
+    def __init__(self, principal, habitacion, ventana_salida):
+        super().__init__(principal)
+        self.principal = principal
+        self.habitacion = habitacion
+        self.ventana_salida = ventana_salida
+        self.total = 0
+
+        self.title(f"Salida - Habitación {habitacion.numero}")
+        self.geometry("400x330")
+        self.resizable(False, False)
+        self.configure(bg=COLOR_FONDO)
+
+        self._crear_componentes()
+
+    def _crear_componentes(self):
+        huesped = self.habitacion.huesped
+        datos = (f"Habitación {self.habitacion.numero}\n"
+                 f"Huésped: {huesped.nombre} {huesped.apellidos}\n"
+                 f"Documento: {huesped.documento}\n"
+                 f"Fecha de ingreso: {self.habitacion.fecha_ingreso}\n"
+                 f"Precio por día: ${self.habitacion.precio_dia:,}")
+
+        tk.Label(self, text=datos, bg=COLOR_FONDO, fg=COLOR_TEXTO, justify="left",
+                 anchor="nw").place(x=20, y=15, width=360, height=100)
+
+        tk.Label(self, text="Fecha de salida:", bg=COLOR_FONDO, fg=COLOR_TEXTO,
+                 anchor="w").place(x=20, y=125, width=120, height=25)
+        self.txt_fecha = tk.Entry(self, bd=1, relief="solid")
+        self.txt_fecha.insert(0, date.today().isoformat())
+        self.txt_fecha.place(x=150, y=125, width=210, height=25)
+
+        ttk.Button(self, text="Calcular total", command=self.action_calcular,
+                   style="Azul.TButton").place(x=100, y=165, width=200, height=32)
+
+        self.lbl_resultado = tk.Label(self, text="", bg=COLOR_FONDO, fg=COLOR_TEXTO,
+                                      justify="left", anchor="nw")
+        self.lbl_resultado.place(x=20, y=205, width=360, height=50)
+
+        # El botón de registrar salida solo se habilita tras calcular el total
+        self.btn_registrar = ttk.Button(self, text="Registrar salida",
+                                        command=self.action_registrar, style="Azul.TButton")
+        self.btn_registrar.place(x=100, y=265, width=200, height=35)
+        self.btn_registrar.state(["disabled"])
+
+    def action_calcular(self):
+        """Calcula los días de alojamiento y el total a pagar."""
+        try:
+            fecha_salida = leer_fecha(self.txt_fecha.get())
+            dias = self.habitacion.calcular_dias(fecha_salida)
+            self.total = self.habitacion.calcular_total(fecha_salida)
+        except ValueError as excepcion:
+            self.lbl_resultado.config(text="")
+            self.btn_registrar.state(["disabled"])
+            messagebox.showerror("Fecha no válida", str(excepcion))
+            return
+
+        self.lbl_resultado.config(text=f"Días de alojamiento: {dias}\n"
+                                       f"Total a pagar: ${self.total:,.2f}")
+        self.btn_registrar.state(["!disabled"])
+
+    def action_registrar(self):
+        """Libera la habitación y cierra las ventanas de salida."""
+        numero = self.habitacion.numero
+        self.habitacion.liberar()
+        self.principal.actualizar_estado()
+
+        messagebox.showinfo("Salida registrada",
+                            f"La habitación {numero} queda disponible.\n"
+                            f"Total pagado: ${self.total:,.2f}")
+        self.destroy()
+        self.ventana_salida.destroy()
+
+# ==========================================
+# BLOQUE PRINCIPAL
+# ==========================================
+if __name__ == "__main__":
+    app = VentanaPrincipal()
+    app.mainloop()
+\end{lstlisting}
+
+\end{document}
